@@ -1,0 +1,19 @@
+'use strict';
+// npx sequelize-cli db:migrate
+// new migration : npx sequelize-cli migration:generate --name add_child_sub_category_column_to_product
+//npx sequelize-cli db:migrate --to 20250928071155-add_child_sub_category_column_to_product
+module.exports = {
+  async up(queryInterface, Sequelize) {
+    // Add column
+    await queryInterface.addColumn('product_stocks', 'seller_price', {
+      type: Sequelize.DOUBLE(20, 2), // change type as needed
+      allowNull: true,
+      defaultValue: 0.0
+    });
+  },
+
+  async down(queryInterface, Sequelize) {
+    // Remove column on rollback
+    await queryInterface.removeColumn('product_stocks', 'seller_price');
+  }
+};

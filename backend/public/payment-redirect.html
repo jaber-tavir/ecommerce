@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+</head>
+
+<body>
+    <p>Redirecting back to app…</p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        const type = params.get("type");
+        if(token && type){
+            window.location.href = "mercialyvendor://package/payment";
+        }
+        else if (token) {
+            window.location.href ="mercialycustomer://payment/success/" + token;  // "exp://192.168.68.111:8081/--/package/payment";
+        }
+        else {
+            window.location.href = type ? "mercialyvendor://" : "mercialycustomer://"; //"exp://192.168.68.111:8081/--/";
+        }
+
+    </script>
+</body>
+
+</html>

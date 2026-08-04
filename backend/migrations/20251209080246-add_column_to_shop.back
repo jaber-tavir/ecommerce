@@ -1,0 +1,28 @@
+'use strict';
+
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up (queryInterface, Sequelize) {
+    /**
+     * Add altering commands here.
+     *
+     * Example:
+     * await queryInterface.createTable('users', { id: Sequelize.INTEGER });
+     */
+    await queryInterface.addColumn("shops", "state_id", { type: Sequelize.BIGINT, allowNull: true });
+    await queryInterface.addColumn("shops", "country_id", { type: Sequelize.BIGINT, allowNull: true });
+    await queryInterface.addColumn("shops", "city_id", { type: Sequelize.BIGINT, allowNull: true });
+  },
+
+  async down (queryInterface, Sequelize) {
+    /**
+     * Add reverting commands here.
+     *
+     * Example:
+     * await queryInterface.dropTable('users');
+     */
+    await queryInterface.removeColumn('shops', 'state_id');
+    await queryInterface.removeColumn('shops', 'country_id');
+    await queryInterface.removeColumn('shops', 'city_id');
+  }
+};
